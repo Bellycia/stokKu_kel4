@@ -1,0 +1,7 @@
+/* =============================================
+   TRANSAKSI.CSS – Barang Masuk, Barang Keluar, Riwayat
+   (tombol ikon & badge ada di global.css)
+   ============================================= */
+
+.jenis-masuk  { color: var(--slate); font-weight: 600; }
+.jenis-keluar { color: var(--ochre); font-weight: 600; }

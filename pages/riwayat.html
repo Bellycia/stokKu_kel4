@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StokKu – Riwayat Stok</title>
+  <link rel="stylesheet" href="../css/global.css"/>
+  <link rel="stylesheet" href="../css/transaksi.css"/>
+  <script src="../js/auth.js"></script>
+</head>
+<body>
+  <div id="sidebar-container"></div>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h1><i class="ic" data-ic="history"></i> Riwayat Pergerakan Stok</h1>
+    </div>
+
+    <div class="filter-bar">
+      <input type="date" id="filter-dari" onchange="filterRiwayat()"/>
+      <span>s/d</span>
+      <input type="date" id="filter-sampai" onchange="filterRiwayat()"/>
+      <select id="filter-jenis" onchange="filterRiwayat()">
+        <option value="">Semua Jenis</option>
+        <option value="masuk">Masuk</option>
+        <option value="keluar">Keluar</option>
+      </select>
+      <input type="text" id="search-riwayat" placeholder="Cari barang..." oninput="filterRiwayat()"/>
+      <button class="btn btn-secondary" onclick="resetFilter()">Reset</button>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Tanggal</th>
+            <th>Jenis</th>
+            <th>No. Ref</th>
+            <th>Barang</th>
+            <th>Qty</th>
+            <th>Stok Sebelum</th>
+            <th>Stok Sesudah</th>
+            <th>Keterangan</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-riwayat">
+          <tr><td colspan="9" class="empty-state">Belum ada riwayat stok.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Modal Konfirmasi Hapus Riwayat -->
+  <div class="modal-overlay" id="modal-hapus-riwayat" style="display:none;">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2>Hapus Riwayat?</h2>
+        <button class="btn-close" onclick="document.getElementById('modal-hapus-riwayat').style.display='none'"><i class="ic" data-ic="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <p>Apakah kamu yakin ingin menghapus riwayat <strong id="hapus-riwayat-info"></strong>?</p>
+        <p class="text-warning">Tindakan ini tidak dapat dibatalkan.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="document.getElementById('modal-hapus-riwayat').style.display='none'">Batal</button>
+        <button class="btn btn-danger" onclick="konfirmasiHapusRiwayat()"><i class="ic" data-ic="trash"></i> Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/global.js"></script>
+  <script src="../js/riwayat.js"></script>
+</body>
+</html>

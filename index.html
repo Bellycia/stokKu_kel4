@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StokKu – Pengelolaan Stok Barang & Transaksi</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <script src="js/auth.js"></script>
+</head>
+<body>
+  <!-- Sidebar navigasi -->
+  <div id="sidebar-container"></div>
+
+  <main class="main-content" id="main-content">
+    <!-- HEADER -->
+    <div class="page-header">
+      <h1><i class="ic" data-ic="box"></i> Dashboard</h1>
+      <span class="date-label" id="today-date"></span>
+    </div>
+
+    <!-- KARTU RINGKASAN -->
+    <section class="summary-cards">
+      <div class="card card-blue">
+        <div class="card-icon"><i class="ic" data-ic="box"></i></div>
+        <div class="card-info">
+          <span class="card-label">Total Barang</span>
+          <span class="card-value" id="total-barang">0</span>
+        </div>
+      </div>
+      <div class="card card-green">
+        <div class="card-icon"><i class="ic" data-ic="inbox"></i></div>
+        <div class="card-info">
+          <span class="card-label">Transaksi Masuk Hari Ini</span>
+          <span class="card-value" id="masuk-hari-ini">0</span>
+        </div>
+      </div>
+      <div class="card card-orange">
+        <div class="card-icon"><i class="ic" data-ic="outbox"></i></div>
+        <div class="card-info">
+          <span class="card-label">Transaksi Keluar Hari Ini</span>
+          <span class="card-value" id="keluar-hari-ini">0</span>
+        </div>
+      </div>
+      <div class="card card-red">
+        <div class="card-icon"><i class="ic" data-ic="alert"></i></div>
+        <div class="card-info">
+          <span class="card-label">Stok Menipis</span>
+          <span class="card-value" id="stok-menipis">0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERINGATAN STOK MENIPIS -->
+    <section class="alert-section" id="alert-section"></section>
+
+    <!-- BARANG TERLARIS & GRAFIK -->
+    <section class="dashboard-grid">
+      <div class="dashboard-box">
+        <h2><i class="ic" data-ic="trophy"></i> Barang Terlaris Hari Ini</h2>
+        <ul id="list-terlaris" class="simple-list">
+          <li class="empty-state">Belum ada transaksi hari ini.</li>
+        </ul>
+      </div>
+      <div class="dashboard-box">
+        <h2><i class="ic" data-ic="chart"></i> Ringkasan Stok (Top 5)</h2>
+        <div id="chart-stok" class="bar-chart-container"></div>
+      </div>
+    </section>
+
+    <!-- TRANSAKSI TERBARU -->
+    <section class="dashboard-box full-width">
+      <h2><i class="ic" data-ic="clock"></i> Transaksi Terbaru</h2>
+      <table class="table" id="tabel-transaksi-recent">
+        <thead>
+          <tr>
+            <th>Waktu</th><th>Jenis</th><th>Barang</th><th>Qty</th><th>Keterangan</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-transaksi-recent">
+          <tr><td colspan="5" class="empty-state">Belum ada transaksi.</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/global.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

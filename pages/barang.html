@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StokKu – Manajemen Barang</title>
+  <link rel="stylesheet" href="../css/global.css"/>
+  <link rel="stylesheet" href="../css/barang.css"/>
+  <script src="../js/auth.js"></script>
+</head>
+<body>
+  <div id="sidebar-container"></div>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h1><i class="ic" data-ic="box"></i> Manajemen Barang</h1>
+      <button class="btn btn-primary" onclick="bukaModalTambah()">+ Tambah Barang</button>
+    </div>
+
+    <!-- Filter & Pencarian -->
+    <div class="filter-bar">
+      <input type="text" id="search-barang" placeholder="Cari nama / kode barang..." oninput="filterBarang()" />
+      <select id="filter-kategori" onchange="filterBarang()">
+        <option value="">Semua Kategori</option>
+      </select>
+      <select id="filter-stok" onchange="filterBarang()">
+        <option value="">Semua Stok</option>
+        <option value="menipis">Stok Menipis</option>
+        <option value="habis">Habis</option>
+        <option value="aman">Aman</option>
+      </select>
+    </div>
+
+    <!-- Tabel Barang -->
+    <div class="table-wrapper">
+      <table class="table" id="tabel-barang">
+        <thead>
+          <tr>
+            <th>Kode</th>
+            <th>Nama Barang</th>
+            <th>Kategori</th>
+            <th>Stok</th>
+            <th>Min. Stok</th>
+            <th>Satuan</th>
+            <th>Harga Beli</th>
+            <th>Harga Jual</th>
+            <th>Supplier</th>
+            <th>Status</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-barang">
+          <tr><td colspan="11" class="empty-state">Belum ada data barang.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Modal Tambah/Edit Barang -->
+  <div class="modal-overlay" id="modal-barang" style="display:none;">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title">Tambah Barang Baru</h2>
+        <button class="btn-close" onclick="tutupModal()"><i class="ic" data-ic="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="edit-index" value="-1"/>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Kode Barang</label>
+            <input type="text" id="form-kode" placeholder="Contoh: BRG-001"/>
+          </div>
+          <div class="form-group">
+            <label>Nama Barang *</label>
+            <input type="text" id="form-nama" placeholder="Nama barang"/>
+          </div>
+          <div class="form-group">
+            <label>Kategori</label>
+            <input type="text" id="form-kategori" list="kategori-list" placeholder="Kategori barang"/>
+            <datalist id="kategori-list"></datalist>
+          </div>
+          <div class="form-group">
+            <label>Satuan</label>
+            <input type="text" id="form-satuan" placeholder="pcs / kg / dus / dll"/>
+          </div>
+          <div class="form-group">
+            <label>Stok Awal</label>
+            <input type="number" id="form-stok" min="0" value="0"/>
+          </div>
+          <div class="form-group">
+            <label>Min. Stok (Peringatan)</label>
+            <input type="number" id="form-min-stok" min="0" value="5"/>
+          </div>
+          <div class="form-group">
+            <label>Harga Beli (Rp)</label>
+            <input type="number" id="form-harga-beli" min="0" value="0"/>
+          </div>
+          <div class="form-group">
+            <label>Harga Jual (Rp)</label>
+            <input type="number" id="form-harga-jual" min="0" value="0"/>
+          </div>
+          <div class="form-group full-col">
+            <label>Supplier</label>
+            <input type="text" id="form-supplier" placeholder="Nama supplier"/>
+          </div>
+          <div class="form-group full-col">
+            <label>Deskripsi</label>
+            <textarea id="form-deskripsi" rows="2" placeholder="Keterangan tambahan..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="tutupModal()">Batal</button>
+        <button class="btn btn-primary" onclick="simpanBarang()"><i class="ic" data-ic="save"></i> Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Hapus -->
+  <div class="modal-overlay" id="modal-hapus" style="display:none;">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2>Hapus Barang?</h2>
+        <button class="btn-close" onclick="document.getElementById('modal-hapus').style.display='none'"><i class="ic" data-ic="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <p>Apakah kamu yakin ingin menghapus barang <strong id="hapus-nama"></strong>?</p>
+        <p class="text-warning">Tindakan ini tidak dapat dibatalkan.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="document.getElementById('modal-hapus').style.display='none'">Batal</button>
+        <button class="btn btn-danger" onclick="konfirmasiHapus()"><i class="ic" data-ic="trash"></i> Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/global.js"></script>
+  <script src="../js/barang.js"></script>
+</body>
+</html>

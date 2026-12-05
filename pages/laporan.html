@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StokKu – Laporan</title>
+  <link rel="stylesheet" href="../css/global.css"/>
+  <link rel="stylesheet" href="../css/laporan.css"/>
+  <script src="../js/auth.js"></script>
+</head>
+<body>
+  <div id="sidebar-container"></div>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h1><i class="ic" data-ic="chart"></i> Laporan</h1>
+      <div class="header-actions">
+        <button class="btn btn-secondary" onclick="cetakLaporan()"><i class="ic" data-ic="print"></i> Cetak</button>
+        <button class="btn btn-primary" onclick="exportCSV()"><i class="ic" data-ic="download"></i> Export CSV</button>
+      </div>
+    </div>
+
+    <!-- Tab Laporan -->
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="gantaTab('penjualan', this)"><i class="ic" data-ic="outbox"></i> Penjualan Harian</button>
+      <button class="tab-btn" onclick="gantaTab('pembelian', this)"><i class="ic" data-ic="inbox"></i> Pembelian</button>
+      <button class="tab-btn" onclick="gantaTab('stok', this)"><i class="ic" data-ic="box"></i> Rekap Stok</button>
+      <button class="tab-btn" onclick="gantaTab('terlaris', this)"><i class="ic" data-ic="trophy"></i> Barang Terlaris</button>
+    </div>
+
+    <!-- Filter tanggal -->
+    <div class="filter-bar">
+      <label>Periode:</label>
+      <input type="date" id="lap-dari" onchange="muatLaporan()"/>
+      <span>s/d</span>
+      <input type="date" id="lap-sampai" onchange="muatLaporan()"/>
+      <button class="btn btn-secondary" onclick="setHariIni()">Hari Ini</button>
+      <button class="btn btn-secondary" onclick="setMingguIni()">Minggu Ini</button>
+      <button class="btn btn-secondary" onclick="setBulanIni()">Bulan Ini</button>
+    </div>
+
+    <!-- ===== TAB PENJUALAN ===== -->
+    <div id="tab-penjualan" class="tab-content">
+      <div class="lap-summary-row">
+        <div class="lap-card">
+          <span class="lap-label">Total Transaksi</span>
+          <span class="lap-value" id="lap-total-trx">0</span>
+        </div>
+        <div class="lap-card">
+          <span class="lap-label">Total Pendapatan</span>
+          <span class="lap-value" id="lap-total-pendapatan">Rp 0</span>
+        </div>
+        <div class="lap-card">
+          <span class="lap-label">Total Qty Terjual</span>
+          <span class="lap-value" id="lap-total-qty">0</span>
+        </div>
+      </div>
+      <div class="table-wrapper"><table class="table">
+        <thead>
+          <tr><th>Tanggal</th><th>No. Invoice</th><th>Barang</th><th>Pelanggan</th><th>Qty</th><th>Harga</th><th>Total</th></tr>
+        </thead>
+        <tbody id="tbody-lap-penjualan">
+          <tr><td colspan="7" class="empty-state">Tidak ada data.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <!-- ===== TAB PEMBELIAN ===== -->
+    <div id="tab-pembelian" class="tab-content" style="display:none;">
+      <div class="lap-summary-row">
+        <div class="lap-card">
+          <span class="lap-label">Total Pembelian</span>
+          <span class="lap-value" id="lap-total-beli">0</span>
+        </div>
+        <div class="lap-card">
+          <span class="lap-label">Total Pengeluaran</span>
+          <span class="lap-value" id="lap-total-biaya">Rp 0</span>
+        </div>
+      </div>
+      <div class="table-wrapper"><table class="table">
+        <thead>
+          <tr><th>Tanggal</th><th>No. Nota</th><th>Barang</th><th>Supplier</th><th>Qty</th><th>Harga</th><th>Total</th></tr>
+        </thead>
+        <tbody id="tbody-lap-pembelian">
+          <tr><td colspan="7" class="empty-state">Tidak ada data.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <!-- ===== TAB STOK ===== -->
+    <div id="tab-stok" class="tab-content" style="display:none;">
+      <div class="table-wrapper"><table class="table">
+        <thead>
+          <tr><th>Kode</th><th>Nama Barang</th><th>Kategori</th><th>Stok Saat Ini</th><th>Min. Stok</th><th>Status</th><th>Nilai Stok</th></tr>
+        </thead>
+        <tbody id="tbody-lap-stok">
+          <tr><td colspan="7" class="empty-state">Tidak ada data.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="summary-row">
+        <span>Total Nilai Stok: <strong id="lap-nilai-stok">Rp 0</strong></span>
+      </div>
+    </div>
+
+    <!-- ===== TAB TERLARIS ===== -->
+    <div id="tab-terlaris" class="tab-content" style="display:none;">
+      <div class="table-wrapper"><table class="table">
+        <thead>
+          <tr><th>Rank</th><th>Nama Barang</th><th>Total Terjual</th><th>Total Pendapatan</th></tr>
+        </thead>
+        <tbody id="tbody-terlaris">
+          <tr><td colspan="4" class="empty-state">Tidak ada data.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/global.js"></script>
+  <script src="../js/laporan.js"></script>
+</body>
+</html>

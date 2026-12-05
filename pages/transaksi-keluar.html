@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StokKu – Barang Keluar (Penjualan)</title>
+  <link rel="stylesheet" href="../css/global.css"/>
+  <link rel="stylesheet" href="../css/transaksi.css"/>
+  <script src="../js/auth.js"></script>
+</head>
+<body>
+  <div id="sidebar-container"></div>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h1><i class="ic" data-ic="outbox"></i> Barang Keluar <span class="badge badge-orange">Penjualan ke Pelanggan</span></h1>
+      <button class="btn btn-primary" onclick="bukaModalKeluar()">+ Catat Penjualan</button>
+    </div>
+
+    <!-- Filter -->
+    <div class="filter-bar">
+      <input type="date" id="filter-dari" onchange="filterTransaksi()"/>
+      <span>s/d</span>
+      <input type="date" id="filter-sampai" onchange="filterTransaksi()"/>
+      <input type="text" id="search-transaksi" placeholder="Cari barang / pelanggan..." oninput="filterTransaksi()"/>
+      <button class="btn btn-secondary" onclick="resetFilter()">Reset</button>
+    </div>
+
+    <!-- Tabel Barang Keluar -->
+    <div class="table-wrapper">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>No. Invoice</th>
+            <th>Tanggal</th>
+            <th>Barang</th>
+            <th>Pelanggan</th>
+            <th>Qty</th>
+            <th>Satuan</th>
+            <th>Harga Jual</th>
+            <th>Total</th>
+            <th>Keterangan</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-keluar">
+          <tr><td colspan="10" class="empty-state">Belum ada data penjualan.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Ringkasan -->
+    <div class="summary-row">
+      <span>Total Transaksi: <strong id="total-transaksi-keluar">0</strong></span>
+      <span>Total Pendapatan: <strong id="total-nilai-keluar">Rp 0</strong></span>
+    </div>
+  </main>
+
+  <!-- Modal Catat Penjualan -->
+  <div class="modal-overlay" id="modal-keluar" style="display:none;">
+    <div class="modal">
+      <div class="modal-header">
+        <h2><i class="ic" data-ic="outbox"></i> Catat Penjualan Barang</h2>
+        <button class="btn-close" onclick="tutupModal()"><i class="ic" data-ic="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>No. Invoice</label>
+            <input type="text" id="keluar-invoice" placeholder="Auto generate jika kosong"/>
+          </div>
+          <div class="form-group">
+            <label>Tanggal *</label>
+            <input type="date" id="keluar-tanggal"/>
+          </div>
+          <div class="form-group">
+            <label>Pilih Barang *</label>
+            <select id="keluar-barang" onchange="isiDataBarangKeluar()">
+              <option value="">-- Pilih Barang --</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Pelanggan</label>
+            <input type="text" id="keluar-pelanggan" placeholder="Nama pelanggan"/>
+          </div>
+          <div class="form-group">
+            <label>Jumlah (Qty) *</label>
+            <input type="number" id="keluar-qty" min="1" value="1" oninput="hitungTotal()"/>
+          </div>
+          <div class="form-group">
+            <label>Stok Tersedia</label>
+            <input type="text" id="keluar-stok-tersedia" readonly class="readonly-field"/>
+          </div>
+          <div class="form-group">
+            <label>Harga Jual per Satuan (Rp)</label>
+            <input type="number" id="keluar-harga" min="0" value="0" oninput="hitungTotal()"/>
+          </div>
+          <div class="form-group">
+            <label>Total (Rp)</label>
+            <input type="text" id="keluar-total" readonly class="readonly-field"/>
+          </div>
+          <div class="form-group full-col">
+            <label>Keterangan</label>
+            <textarea id="keluar-keterangan" rows="2" placeholder="Catatan tambahan..."></textarea>
+          </div>
+        </div>
+        <div class="alert alert-warning" id="alert-stok-kurang" style="display:none;">
+          <i class="ic" data-ic="alert"></i> Stok tidak mencukupi!
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="tutupModal()">Batal</button>
+        <button class="btn btn-primary" onclick="simpanKeluar()"><i class="ic" data-ic="save"></i> Simpan & Kurangi Stok</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Hapus -->
+  <div class="modal-overlay" id="modal-hapus-keluar" style="display:none;">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2>Hapus Transaksi?</h2>
+        <button class="btn-close" onclick="document.getElementById('modal-hapus-keluar').style.display='none'"><i class="ic" data-ic="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <p>Hapus transaksi penjualan barang <strong id="hapus-keluar-nama"></strong>?</p>
+        <p class="text-warning"><i class="ic" data-ic="alert"></i> Stok akan dikembalikan secara otomatis.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="document.getElementById('modal-hapus-keluar').style.display='none'">Batal</button>
+        <button class="btn btn-danger" onclick="konfirmasiHapusKeluar()"><i class="ic" data-ic="trash"></i> Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/global.js"></script>
+  <script src="../js/transaksi-keluar.js"></script>
+</body>
+</html>

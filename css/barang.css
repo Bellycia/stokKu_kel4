@@ -1,0 +1,12 @@
+/* =============================================
+   BARANG.CSS – Halaman Manajemen Barang
+   ============================================= */
+
+#tabel-barang td:nth-child(2) { min-width: 150px; }
+#tabel-barang td:nth-child(2) br { display: none; }
+#tabel-barang td:nth-child(2) strong,
+#tabel-barang td:nth-child(2) small { display: block; }
+#tabel-barang td:nth-child(2) small { margin-top: 1px; }
+#tabel-barang td:nth-child(4) { font-family: var(--font-head); font-size: 15px; font-weight: 600; }
+#tabel-barang td:nth-child(7),
+#tabel-barang td:nth-child(8) { white-space: nowrap; }

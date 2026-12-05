@@ -1,0 +1,157 @@
+/* =============================================
+   LOGIN.CSS – Halaman masuk / daftar (kaca)
+   Palet opsi 4: Butter Yellow, Dusty Blue, Cream, Slate, Ochre
+   ============================================= */
+
+.login-body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  position: relative;
+  overflow-x: hidden;
+}
+.bg-shards { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
+
+.login-brand {
+  position: fixed; top: 24px; left: 32px; z-index: 2;
+  display: flex; align-items: center; gap: 10px;
+  color: var(--slate); text-decoration: none;
+  font-family: var(--font-head); font-weight: 700; font-size: 18px;
+  padding: 6px 14px 6px 6px;
+  background: rgba(251,245,230,.7);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 999px;
+}
+.login-brand .logo-mark { width: 34px; height: 34px; border-radius: 50%; box-shadow: none; }
+.login-brand .logo-mark .ic { width: 18px; height: 18px; vertical-align: 0; }
+
+.login-stage { position: relative; z-index: 1; width: 100%; display: grid; place-items: center; }
+
+/* ---- Kartu kaca ---- */
+.auth-card {
+  position: relative;
+  width: min(940px, 100%);
+  height: 560px;
+  border-radius: 30px;
+  overflow: hidden;
+  background: rgba(251,245,230,.72);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(255,255,255,.75);
+  box-shadow: 0 30px 80px rgba(47,58,77,.3), inset 0 1px 0 rgba(255,255,255,.8);
+}
+
+/* ---- Panel form ---- */
+.panel {
+  position: absolute; top: 0; height: 100%; width: 50%;
+  display: flex; align-items: center;
+  padding: 0 56px;
+  transition: opacity .35s ease .25s, visibility 0s;
+}
+.panel-login  { left: 0; }
+.panel-signup { left: 50%; }
+.panel form { width: 100%; display: flex; flex-direction: column; gap: 6px; }
+.panel h1 { font-size: 26px; font-weight: 600; margin-bottom: 14px; }
+
+.auth-card[data-mode="login"]  .panel-signup,
+.auth-card[data-mode="signup"] .panel-login {
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .2s ease, visibility 0s .2s;
+}
+
+/* ---- Input bergaris bawah ---- */
+.field {
+  display: flex; align-items: center; gap: 12px;
+  padding: 4px 2px;
+  border-bottom: 1.5px solid rgba(47,58,77,.28);
+  color: var(--slate-soft);
+  transition: border-color var(--transition), color var(--transition);
+}
+.field:focus-within { border-color: var(--ochre); color: var(--slate); }
+.field .ic { width: 18px; height: 18px; vertical-align: 0; }
+.field input {
+  flex: 1; min-width: 0;
+  padding: 11px 0;
+  border: 0; outline: 0; background: transparent;
+  font: inherit; font-size: 14px; color: var(--slate);
+}
+.field input::placeholder { color: var(--slate-soft); opacity: .85; }
+.pw-toggle {
+  display: grid; place-items: center;
+  width: 30px; height: 30px; border: 0; border-radius: 50%;
+  background: transparent; color: inherit; cursor: pointer;
+}
+.pw-toggle:hover { background: rgba(47,58,77,.08); }
+
+.form-error {
+  min-height: 20px; margin: 8px 0 4px;
+  font-size: 12.5px; font-weight: 500; color: var(--brick);
+}
+
+.auth-submit { width: 100%; border-radius: 999px; padding: 13px 18px; font-size: 14px; }
+.auth-submit[disabled] { opacity: .65; cursor: progress; }
+
+.auth-switch { margin-top: 12px; text-align: center; font-size: 12.5px; color: var(--slate-soft); }
+.auth-switch + .auth-switch { margin-top: 4px; }
+.link-btn {
+  background: none; border: 0; padding: 0; cursor: pointer;
+  font: inherit; font-weight: 600; color: var(--slate);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.link-btn.muted { font-weight: 500; color: var(--slate-soft); }
+.link-btn:hover { color: var(--ochre); }
+
+/* ---- Panel kaca yang bergeser ---- */
+.overlay {
+  position: absolute; top: 0; height: 100%; width: 52%;
+  color: var(--cream);
+  background: linear-gradient(135deg, rgba(47,58,77,.86), rgba(47,58,77,.7));
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  transition: left .65s cubic-bezier(.77,0,.18,1), clip-path .65s cubic-bezier(.77,0,.18,1);
+  z-index: 2;
+}
+.auth-card[data-mode="login"]  .overlay { left: 48%; clip-path: polygon(0 0, 100% 0, 100% 100%, 7% 100%); }
+.auth-card[data-mode="signup"] .overlay { left: 0;   clip-path: polygon(0 0, 93% 0, 100% 100%, 0 100%); }
+
+.ov-block {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 14px;
+  padding: 0 56px 0 72px;
+  transition: opacity .35s ease, visibility 0s;
+}
+.ov-welcome { padding: 0 72px 0 56px; }
+.ov-block h2 {
+  font-size: 32px; font-weight: 700; line-height: 1.12;
+  text-transform: uppercase; letter-spacing: 0;
+}
+.ov-block p { font-size: 13.5px; line-height: 1.6; max-width: 250px; color: rgba(251,245,230,.82); }
+.ov-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 6px; padding: 10px 20px;
+  border-radius: 999px; cursor: pointer;
+  font: inherit; font-size: 13px; font-weight: 600;
+  color: var(--cream); background: rgba(251,245,230,.1);
+  border: 1px solid rgba(251,245,230,.55);
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+.ov-btn .ic { width: 16px; height: 16px; vertical-align: 0; }
+.ov-btn:hover { background: var(--butter); color: var(--slate); border-color: var(--butter); }
+.ov-btn:focus-visible { outline-color: var(--butter); }
+
+.auth-card[data-mode="login"]  .ov-welcome,
+.auth-card[data-mode="signup"] .ov-hello { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s ease, visibility 0s .2s; }
+.auth-card[data-mode="login"]  .ov-hello,
+.auth-card[data-mode="signup"] .ov-welcome { transition-delay: .3s, 0s; }
+
+/* ---- HP / layar sempit: satu form, ganti lewat tautan ---- */
+@media (max-width: 780px) {
+  .login-body { padding: 84px 16px 24px; align-items: start; }
+  .login-brand { left: 16px; top: 16px; }
+  .auth-card { height: auto; }
+  .overlay { display: none; }
+  .panel { position: relative; width: 100%; height: auto; left: 0 !important; padding: 40px 28px; transition: none; }
+  .auth-card[data-mode="login"]  .panel-signup,
+  .auth-card[data-mode="signup"] .panel-login { display: none; }
+}

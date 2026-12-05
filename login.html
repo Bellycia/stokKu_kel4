@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id" data-public>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StokKu – Masuk</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/login.css" />
+  <script src="js/auth.js"></script>
+</head>
+<body class="login-body">
+  <!-- Latar pecahan kaca (warna palet opsi 4) -->
+  <svg class="bg-shards" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="gDusty" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9D1DD"/><stop offset="1" stop-color="#A3AFC2"/></linearGradient>
+      <linearGradient id="gButter" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7EBC8"/><stop offset="1" stop-color="#E9CF86"/></linearGradient>
+      <linearGradient id="gSlate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B4860"/><stop offset="1" stop-color="#2F3A4D"/></linearGradient>
+      <linearGradient id="gDeep" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9AA7BB"/><stop offset="1" stop-color="#7C8AA2"/></linearGradient>
+    </defs>
+    <rect width="1600" height="900" fill="#FBF5E6"/>
+    <polygon points="0,0 380,0 250,330 0,260" fill="url(#gDusty)"/>
+    <polygon points="380,0 820,0 640,300 250,330" fill="url(#gDeep)"/>
+    <polygon points="820,0 1250,0 1040,360 640,300" fill="url(#gButter)"/>
+    <polygon points="1250,0 1600,0 1600,280 1040,360" fill="url(#gDeep)"/>
+    <polygon points="0,260 250,330 170,640 0,720" fill="url(#gButter)"/>
+    <polygon points="250,330 640,300 560,640 170,640" fill="url(#gSlate)"/>
+    <polygon points="640,300 1040,360 980,700 560,640" fill="url(#gDusty)"/>
+    <polygon points="1040,360 1600,280 1600,640 980,700" fill="url(#gButter)"/>
+    <polygon points="0,720 170,640 300,900 0,900" fill="url(#gDeep)"/>
+    <polygon points="170,640 560,640 700,900 300,900" fill="url(#gButter)"/>
+    <polygon points="560,640 980,700 1120,900 700,900" fill="url(#gSlate)"/>
+    <polygon points="980,700 1600,640 1600,900 1120,900" fill="url(#gDusty)"/>
+    <g stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round">
+      <polyline points="250,330 640,300 1040,360 1600,280"/>
+      <polyline points="170,640 560,640 980,700 1600,640"/>
+      <polyline points="380,0 250,330 170,640 300,900"/>
+      <polyline points="820,0 640,300 560,640 700,900"/>
+      <polyline points="1250,0 1040,360 980,700 1120,900"/>
+    </g>
+  </svg>
+
+  <a class="login-brand" href="login.html" aria-label="StokKu">
+    <span class="logo-mark"><i class="ic" data-ic="box"></i></span>
+    <span>StokKu</span>
+  </a>
+
+  <main class="login-stage">
+    <section class="auth-card" id="auth-card" data-mode="login">
+
+      <!-- Form masuk -->
+      <div class="panel panel-login" id="panel-login">
+        <form id="form-login" novalidate>
+          <h1>Masuk</h1>
+          <label class="field">
+            <i class="ic" data-ic="user"></i>
+            <input type="text" id="login-username" placeholder="Username" autocomplete="username" required />
+          </label>
+          <label class="field">
+            <i class="ic" data-ic="lock"></i>
+            <input type="password" id="login-password" placeholder="Password" autocomplete="current-password" required />
+            <button type="button" class="pw-toggle" aria-label="Tampilkan password"><i class="ic" data-ic="eye"></i></button>
+          </label>
+          <p class="form-error" id="login-error" role="alert"></p>
+          <button class="btn btn-primary auth-submit" type="submit">Masuk</button>
+          <p class="auth-switch">Belum punya akun? <button type="button" class="link-btn" data-go="signup">Daftar</button></p>
+          <p class="auth-switch"><button type="button" class="link-btn muted" id="btn-forgot">Lupa password?</button></p>
+        </form>
+      </div>
+
+      <!-- Form daftar -->
+      <div class="panel panel-signup" id="panel-signup">
+        <form id="form-signup" novalidate>
+          <h1>Buat Akun</h1>
+          <label class="field">
+            <i class="ic" data-ic="user"></i>
+            <input type="text" id="signup-nama" placeholder="Nama lengkap" autocomplete="name" required />
+          </label>
+          <label class="field">
+            <i class="ic" data-ic="at"></i>
+            <input type="text" id="signup-username" placeholder="Username" autocomplete="username" required />
+          </label>
+          <label class="field">
+            <i class="ic" data-ic="lock"></i>
+            <input type="password" id="signup-password" placeholder="Buat password (min. 6 karakter)" autocomplete="new-password" required />
+            <button type="button" class="pw-toggle" aria-label="Tampilkan password"><i class="ic" data-ic="eye"></i></button>
+          </label>
+          <p class="form-error" id="signup-error" role="alert"></p>
+          <button class="btn btn-primary auth-submit" type="submit">Daftar</button>
+          <p class="auth-switch">Sudah punya akun? <button type="button" class="link-btn" data-go="login">Masuk</button></p>
+        </form>
+      </div>
+
+      <!-- Panel kaca yang bergeser -->
+      <div class="overlay">
+        <div class="ov-block ov-hello" id="ov-hello">
+          <h2>Halo, Teman!</h2>
+          <p>Isi data dirimu dan mulai kelola stok bersama kami.</p>
+          <button type="button" class="ov-btn" data-go="signup">Buat akun <i class="ic" data-ic="arrow"></i></button>
+        </div>
+        <div class="ov-block ov-welcome" id="ov-welcome">
+          <h2>Selamat datang kembali!</h2>
+          <p>Sudah punya akun? Silakan masuk dengan akunmu.</p>
+          <button type="button" class="ov-btn" data-go="login">Masuk <i class="ic" data-ic="arrow"></i></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/global.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
